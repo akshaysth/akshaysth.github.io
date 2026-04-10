@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import { PostCard } from '../components/PostCard';
+import { ToolCard } from '../components/ToolCard';
+import { tools } from '../data/tools';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const recentPosts = allPosts
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const featuredTools = tools.filter((t) => t.featured).slice(0, 3);
+---
+
+<Layout title="Home">
+  <div class="space-y-16">
+    <!-- Bio -->
+    <section class="space-y-3 pt-4">
+      <h1 class="text-3xl font-bold font-mono">akshaysth</h1>
+      <p class="text-muted-foreground max-w-xl">
+        Cyber Threat Intelligence researcher. Writing about threat analysis, malware,
+        adversary tradecraft, and the occasional AI experiment.
+      </p>
+      <div class="flex gap-4 text-sm">
+        <a href="https://github.com/akshaysth" class="font-mono text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+          github
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-lg font-semibold font-mono">Recent Posts</h2>
+        <a href="/blog" class="text-xs font-mono text-muted-foreground hover:text-accent transition-colors">
+          All posts →
+        </a>
+      </div>
+      {recentPosts.length === 0 ? (
+        <p class="text-sm text-muted-foreground font-mono">// no posts yet</p>
+      ) : (
+        <div class="grid gap-4">
+          {recentPosts.map((post) => (
+            <PostCard
+              title={post.data.title}
+              date={post.data.date}
+              description={post.data.description}
+              tags={post.data.tags}
+              slug={post.id}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- Featured Tools -->
+    {featuredTools.length > 0 && (
+      <section class="space-y-4">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-lg font-semibold font-mono">Tools</h2>
+          <a href="/tools" class="text-xs font-mono text-muted-foreground hover:text-accent transition-colors">
+            All tools →
+          </a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {featuredTools.map((tool) => (
+            <ToolCard
+              slug={tool.slug}
+              name={tool.name}
+              description={tool.description}
+              tags={tool.tags}
+              featured={tool.featured}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>
