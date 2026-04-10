@@ -1,0 +1,26 @@
+---
+import Layout from '../../components/Layout.astro';
+import { tools } from '../../data/tools';
+
+export async function getStaticPaths() {
+  return tools.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+---
+
+<Layout title={tool.name} description={tool.description}>
+  <div class="space-y-6">
+    <a href="/tools" class="text-xs font-mono text-muted-foreground hover:text-accent transition-colors block">
+      ← Tools
+    </a>
+    <h1 class="text-2xl font-bold font-mono">{tool.name}</h1>
+    <p class="text-muted-foreground">{tool.description}</p>
+    <div class="rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground font-mono text-sm">
+      // demo coming soon
+    </div>
+  </div>
+</Layout>

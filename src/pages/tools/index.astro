@@ -1,0 +1,30 @@
+---
+import Layout from '../../components/Layout.astro';
+import { ToolCard } from '../../components/ToolCard';
+import { tools } from '../../data/tools';
+---
+
+<Layout title="Tools">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-2xl font-bold font-mono mb-1">Tools</h1>
+      <p class="text-muted-foreground text-sm">Interactive utilities and live demos.</p>
+    </div>
+
+    {tools.length === 0 ? (
+      <p class="text-muted-foreground text-sm font-mono">// tools coming soon</p>
+    ) : (
+      <div class="grid gap-4 sm:grid-cols-2">
+        {tools.map((tool) => (
+          <ToolCard
+            slug={tool.slug}
+            name={tool.name}
+            description={tool.description}
+            tags={tool.tags}
+            featured={tool.featured}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>
