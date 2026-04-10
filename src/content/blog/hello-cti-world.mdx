@@ -1,0 +1,41 @@
+---
+title: "Hello, CTI World"
+date: 2026-04-10
+description: "A first post to verify the blog pipeline — what this site is about and what's coming."
+tags: ["CTI", "meta"]
+draft: false
+---
+
+## Why This Blog
+
+This is a space for sharing Cyber Threat Intelligence research — threat actor profiles,
+malware analysis, detection engineering, and the tools I build along the way.
+
+## What to Expect
+
+- Technical deep-dives into threat actor TTPs
+- Malware reverse engineering notes
+- Custom tooling for CTI workflows
+- Occasional experiments with AI-assisted analysis
+
+## Code Example
+
+Here's a quick example of how IOC extraction might look:
+
+```python
+import re
+
+IOC_PATTERNS = {
+    'ipv4': r'\b(?:\d{1,3}\.){3}\d{1,3}\b',
+    'domain': r'\b[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b',
+    'md5': r'\b[a-fA-F0-9]{32}\b',
+}
+
+def extract_iocs(text: str) -> dict[str, list[str]]:
+    return {
+        ioc_type: re.findall(pattern, text)
+        for ioc_type, pattern in IOC_PATTERNS.items()
+    }
+```
+
+More soon.
