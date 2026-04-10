@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../components/Layout.astro';
+import { PostCard } from '../../../components/PostCard';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+  const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))];
+
+  return allTags.map((tag) => ({
+    params: { tag: tag.toLowerCase() },
+    props: {
+      tag,
+      posts: allPosts
+        .filter((p) => p.data.tags.map((t) => t.toLowerCase()).includes(tag.toLowerCase()))
+        .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Layout title={`Tag: ${tag}`}>
+  <div class="space-y-8">
+    <div>
+      <a href="/blog" class="text-xs font-mono text-muted-foreground hover:text-accent transition-colors mb-3 block">
+        ← All posts
+      </a>
+      <h1 class="text-2xl font-bold font-mono">
+        <span class="text-muted-foreground">#</span>{tag}
+      </h1>
+      <p class="text-sm text-muted-foreground mt-1">{posts.length} post{posts.length !== 1 ? 's' : ''}</p>
+    </div>
+
+    <div class="grid gap-4">
+      {posts.map((post) => (
+        <PostCard
+          title={post.data.title}
+          date={post.data.date}
+          description={post.data.description}
+          tags={post.data.tags}
+          slug={post.id}
+        />
+      ))}
+    </div>
+  </div>
+</Layout>
